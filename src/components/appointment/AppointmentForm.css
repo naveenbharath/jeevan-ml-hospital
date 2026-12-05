@@ -123,3 +123,106 @@
     align-self: stretch;
   }
 }
+
+.appointment-form__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.appointment-form__note--error {
+  color: #c0392b;
+  opacity: 1;
+  font-weight: 600;
+}
+
+.appointment-form__input input[readonly] {
+  cursor: default;
+}
+
+/* Time slot picker: compact custom dropdown with an internally scrolling list */
+.time-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.time-picker__trigger span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time-picker__trigger--placeholder {
+  color: var(--color-text-light, #8a94a6);
+}
+
+.time-picker__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.appointment-form__input .time-picker__chevron {
+  color: var(--color-text-light, #8a94a6);
+  transition: transform var(--transition);
+}
+
+.appointment-form__input .time-picker__chevron--open {
+  transform: rotate(180deg);
+}
+
+.time-picker__list {
+  position: fixed;
+  z-index: 1000;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-white, #fff);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(15, 35, 70, 0.15);
+}
+
+.time-picker__option {
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  color: var(--color-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.time-picker__option--active {
+  background: rgba(30, 79, 148, 0.08);
+}
+
+.time-picker__option--selected {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.appointment-form__note--leave {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #fff4e5;
+  border: 1px solid #f5c26b;
+  color: #7a4b00;
+  font-weight: 600;
+  opacity: 1;
+}
